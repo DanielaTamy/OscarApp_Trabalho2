@@ -29,7 +29,7 @@ open class Autenticacao(
             throw ErroApi(HttpStatus.BAD_REQUEST, "Informe login e senha válidos.")
         }
         val usuario = banco.sql(
-            "SELECT id, senha_hash FROM usuarios WHERE login = :login FOR UPDATE"
+            "SELECT id, senha_hash FROM usuarios WHERE login = :login"
         ).param("login", login)
             .query { linha, _ -> Usuario(linha.getLong("id"), linha.getString("senha_hash")) }
             .optional().orElse(null)
@@ -45,14 +45,14 @@ open class Autenticacao(
         val sessao = UUID.randomUUID()
         banco.sql("""
             INSERT INTO sessoes (usuario_id, identificador, token, expira_em)
-            VALUES (:usuario, :sessao, :token, CURRENT_TIMESTAMP + INTERVAL '2 hours')
+            VALUES (:usuario, :sessao, :token, datetime('now', '+2 hours'))
             ON CONFLICT (usuario_id) DO UPDATE SET
                 identificador = EXCLUDED.identificador,
                 token = EXCLUDED.token,
                 expira_em = EXCLUDED.expira_em
         """.trimIndent())
             .param("usuario", usuario.id)
-            .param("sessao", sessao)
+            .param("sessao", sessao.toString())
             .param("token", token)
             .update()
         return mapOf(

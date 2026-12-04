@@ -1,1 +1,4 @@
 target/
+oscar.db
+oscar.db-shm
+oscar.db-wal

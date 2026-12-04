@@ -26,7 +26,7 @@ open class Confirmacao(
             SELECT usuario_id, token FROM sessoes
             WHERE identificador = :sessao AND expira_em > CURRENT_TIMESTAMP
         """.trimIndent())
-            .param("sessao", sessaoId)
+            .param("sessao", sessaoId.toString())
             .query { linha, _ -> Sessao(linha.getLong("usuario_id"), linha.getInt("token")) }
             .optional().orElse(null)
         if (sessao == null || sessao.token != token) {
@@ -66,4 +66,3 @@ open class Confirmacao(
         throw ErroApi(HttpStatus.BAD_REQUEST, "Escolha um $categoria da lista atual.")
     }
 }
-    }
