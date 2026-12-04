@@ -1,5 +1,14 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
+}
+
+val oscarLocalProperties = Properties().apply {
+    load(
+        providers.fileContents(rootProject.layout.projectDirectory.file("oscar.local.properties"))
+            .asText.orElse("").get().reader()
+    )
 }
 
 android {
@@ -25,7 +34,7 @@ android {
             "string",
             "oscar_api_base_url",
             providers.gradleProperty("oscarApiBaseUrl")
-                .orElse("http://10.0.2.2:8080/")
+                .orElse(oscarLocalProperties.getProperty("oscarApiBaseUrl", "http://10.0.2.2:8080/"))
                 .get()
         )
 
@@ -69,4 +78,5 @@ dependencies {
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+    androidTestImplementation(libs.androidx.junit)
 }
