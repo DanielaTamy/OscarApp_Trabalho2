@@ -9,8 +9,7 @@
             android:textSize="18sp" android:layout_marginBottom="8dp" />
         <TextView android:id="@+id/diretor_escolhido" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:textSize="18sp" android:layout_marginBottom="12dp" />
-        <EditText android:id="@+id/campo_token" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Token
-    de votação" android:inputType="number" android:maxLength="3" />
+        <EditText android:id="@+id/campo_token" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Token de votação" android:inputType="number" android:maxLength="3" />
         <Button android:id="@+id/botao_confirmar" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:text="Confirmar" android:onClick="confirmar" />
         <ProgressBar android:id="@+id/progresso_confirmacao" android:layout_width="wrap_content" android:layout_height="wrap_content"

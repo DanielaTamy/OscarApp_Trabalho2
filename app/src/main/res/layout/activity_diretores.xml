@@ -13,7 +13,6 @@
             android:text="Tentar novamente" android:onClick="recarregar" android:visibility="gone" />
         <RadioGroup android:id="@+id/grupo_diretores" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="vertical" />
-        <Button android:id="@+id/votar_diretor" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Salvar
-    voto" android:onClick="votar" android:enabled="false" />
+        <Button android:id="@+id/votar_diretor" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Salvar voto" android:onClick="votar" android:enabled="false" />
     </LinearLayout>
 </ScrollView>
